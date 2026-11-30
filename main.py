@@ -14,8 +14,8 @@ def main() -> None:
         raise ValueError(f"line must be 1-180 chars, got {len(LINE)}")
     if not LINE.strip():
         raise ValueError("line must not be blank")
-    # Kit gate: entry must be 1-180 chars; guard the UTF-8 byte length too,
-    # so a line with multi-byte characters can't slip past the char check.
+    # Kit gate: entry is 1-180 chars; also cap UTF-8 bytes so a line with
+    # multi-byte characters can't slip past the char check.
     if len(LINE.encode("utf-8")) > 180:
         raise ValueError(
             f"line must be at most 180 UTF-8 bytes, got {len(LINE.encode('utf-8'))}"
